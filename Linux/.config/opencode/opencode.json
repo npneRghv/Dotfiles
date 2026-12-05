@@ -11,8 +11,8 @@
       },
       "models": {
         "qwen-local": {
-          "name": "Qwen3.6 35B A3B Q4_K_M",
-          "modelID": "/mnt/Essentials/Software/AI/LLMs/Qwen3.6-35B-A3B-abliterated-v2.Q4_K_M.gguf",
+          "name": "Qwen4 35B A3B Q4_K_M",
+          "modelID": "/home/sprayingmantis/Apps/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf",
           "capabilities": {
             "tools": true,
             "temperature": true,
@@ -20,12 +20,31 @@
             "output": ["text"]
           },
           "limit": {
-            "context": 201000,
+            "context": 200000,
+            "input": 200000,
             "output": 32000
           },
           "body": {
-            "temperature": 0.6
-          }
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "chat_template_kwargs": {
+              "enable_thinking": true
+            }
+          },
+          "variants": [
+            {
+              "id": "nothink",
+              "body": {
+                "temperature": 0.7,
+                "top_p": 0.80,
+                "presence_penalty": 1.5,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            }
+          ]
         }
       }
     }
